@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoang Nguyen Lam Nghi | Web Development Assignment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2b2b2b;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+    }
+    header img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+    }
+    header h1 {
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-size: 28px;
+    }
+    header p {
+      font-style: italic;
+      color: #cfcfcf;
+    }
+    section {
+      background: white;
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 800px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2b2b2b;
+      color: white;
+      margin-top: 20px;
+    }
+
+    /* Notebook Section */
+    #notebook {
+      margin-top: 10px;
+    }
+    textarea {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+      resize: none;
+      font-family: inherit;
+    }
+    button {
+      margin-top: 8px;
+      padding: 10px 15px;
+      border: none;
+      background: #2b2b2b;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #444;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #f5f5f5;
+      margin: 6px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .delete-btn {
+      background: crimson;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .delete-btn:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="hello.jpg" width="250">
+    <p>Student ID: 250170 | Web Development Assignment</p>
+  </header>
+
+  <section id="about">
+    <p>Hello! My name is <strong>Lam Nghi</strong>. I am a student of Co'29 at Fulbright University.</p>
+  </section>
+
+  <section id="background">
+    <h2>About me</h2>
+      <p><strong>Background:</strong> Hue city</p>
+      <p><strong>Education:</strong> Quoc Hoc Hue High school for the Gifted (2022-2025) - Fulbright University Vietnam (2025-2029)</p>
+      <p><strong>Hobbies:</strong> Sleeping</p>
+  </section>
+
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <ul>
+      <li><strong>Project 1:</strong> Intro to CS - Simple HTML Portfolio Page</li>
+      <li><strong>Project 2:</strong> Scientific Inquiry - Scientific Critical Review</li>
+      <li><strong>Project 3:</strong> Intro to BPS - Scooter ban policy analysis</li>
+    </ul>
+  </section>
+
+  <section id="notebook">
+    <h2>Notebook</h2>
+    <textarea id="noteInput" placeholder="Write your note here..."></textarea>
+    <br />
+    <button onclick="addNote()">Add Note</button>
+    <button onclick="clearNotes()">Clear All Notes</button>
+    <ul id="noteList"></ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: nghi.hoang.250170@student.fulbright.edu.vn</p>
+    <p>Phone number: 0814 689 293</p>
+    <p>If you want to reach me, please fill in the form below:</p>
+    <form onsubmit="sendMessage(event)">
+      <label>Name:</label><br />
+      <input type="text" id="contactName" required style="width:100%; padding:8px;"><br /><br />
+      <label>Message:</label><br />
+      <textarea id="contactMsg" required style="width:100%; height:80px; padding:8px;"></textarea><br /><br />
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    250170 Lam Nghi | Web Development Assignment 2
+  </footer>
+
+  <script>
+    function addNote() {
+      const noteInput = document.getElementById("noteInput");
+      const noteText = noteInput.value.trim();
+      if (noteText === "") {
+        alert("Please type a note before adding.");
+        return;
+      }
+      const li = document.createElement("li");
+      li.textContent = noteText;
+
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "✖";
+      delBtn.classList.add("delete-btn");
+      delBtn.onclick = function() {
+        li.remove();
+      };
+
+      li.appendChild(delBtn);
+      document.getElementById("noteList").appendChild(li);
+      noteInput.value = "";
+    }
+
+    function clearNotes() {
+      document.getElementById("noteList").innerHTML = "";
+    }
+
+    function sendMessage(event) {
+      event.preventDefault();
+      const name = document.getElementById("contactName").value;
+      const msg = document.getElementById("contactMsg").value;
+      alert(`Message sent!\nFrom: ${name}\nMessage: ${msg}`);
+      event.target.reset();
+    }
+
+    document.getElementById("noteInput").addEventListener("keydown", function(e) {
+      if (e.ctrlKey && e.key === "Enter") addNote();
+    });
+  </script>
+</body>
+</html>
